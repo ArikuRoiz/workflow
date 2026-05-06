@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "weather-check",
+  "start": "s1",
+  "steps": {
+    "s1": {
+      "type": "call_service",
+      "url": "https://weather.com/forecast",
+      "store_in": "weather",
+      "next": "s2"
+    },
+    "s2": {
+      "type": "if_equals",
+      "left":  {"var": "weather"},
+      "right": {"literal": "hot"},
+      "next_true":  "s4",
+      "next_false": "s3"
+    },
+    "s3": {
+      "type": "print",
+      "value": {"literal": "too cold"},
+      "next": "s5"
+    },
+    "s4": {
+      "type": "set_variable",
+      "name": "destination",
+      "value": {"literal": "beach"},
+      "next": "s6"
+    },
+    "s5": {"type": "exit", "status": "fail"},
+    "s6": {"type": "exit", "status": "success"}
+  }
+}
